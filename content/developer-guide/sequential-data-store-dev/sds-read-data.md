@@ -98,75 +98,43 @@ When data is requested at an index for which no stored data point exists, the re
 
 ## Interpolation
 
-Interpolation determines how a stream behaves when queried to return a data point at an index between two existing data points. `InterpolationMode` determines how the returned data point is constructed. SDS provides multiple ways to set the interpolation mode to get the desired behavior. The table below lists `InterpolationModes`:
+Interpolation determines how a stream behaves when queried for an index between two stored data points. `InterpolationMode` controls how SDS constructs the returned point.
 
-| Mode | Enumeration value | Operation |
-| --- | --- | --- |
-| Default | 0 | The default InterpolationMode is Continuous. |
-| Continuous<sup>1</sup> | 0 | Returns interpolated data using previous and next index values. |
-| StepwiseContinuousLeading | 1 | Returns the data from the previous index. |
-| StepwiseContinuousTrailing | 2 | Returns the data from the next index. |
-| Discrete | 3 | No data point is returned. |
-| ContinuousNullableLeading | 4 | Returns interpolated data or data from the previous index if either of the surrounding indexes has a null value. |
-| ContinuousNullableTrailing | 5 | Returns interpolated data or data from the trailing index if either of the surrounding indexes has a null value. |
+For interpolation details, see:
 
-<sup>1</sup>`Continuous` cannot return values for type properties that cannot be interpolated, such as when the type property is not numeric.
+- [InterpolationMode](xref:sds-interpolation-extrapolation#interpolationmode)
 
-The table below describes how the **Continuous InterpolationMode** affects properties that occur between data in a stream: **InterpolationMode = Continuous or Default**.
+    Enum values and mode behavior between stored points.
 
-| Property Type | Result for a property for an index between data in a stream | Comment |
-| --- | --- | --- |
-| Numeric Types | Interpolated<sup>1</sup> | Rounding is done as needed for integer types. |
-| Time-related Types | Interpolated | DateTime, DateTimeOffset, TimeSpan. |
-| Nullable Types | Interpolated<sup>2</sup> | Limited support for nullable numeric types. |
-| Array and List Types | Default value |  |
-| String Type | Default value |  |
-| Boolean Type | Returns value of nearest index |  |
-| Enumeration Types | Returns Enum value at 0 | This may have a value for the enumeration. |
-| GUID | Default value |  |
-| Version | Default value |  |
-| IDictionary or IEnumerable | Default value | Dictionary, Array, List, and so on. |
-| Empty Type | Not supported |  |
-| Object Type | Not supported |  |
+- [Continuous interpolation by property type](xref:sds-interpolation-extrapolation#continuous-interpolation-by-property-type)
 
-<sup>1</sup>When extreme values are involved in an interpolation (for example Decimal.MaxValue), the call may result in a BadRequest exception.
+    Type-specific results and edge cases for continuous interpolation.
 
-<sup>2</sup>For the `Continuous` interpolation mode, Nullable types are interpolated in the same manner as their non-nullable equivalents as long as the values surrounding the desired interpolation index are non-null. If either of the values are null, the interpolated value is null.
+- [Where to configure settings](xref:sds-interpolation-extrapolation#where-to-configure-settings)
+	
+    Type, stream, and property payload fields that control interpolation and extrapolation.
 
-If the `InterpolationMode` is not assigned, data points are interpolated in the default manner, unless the interpolation mode is overridden in the `SdsTypeProperty` or the `SdsStream`. For configuration examples, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty) and [Stream properties](xref:sds-stream-properties). For precedence and enum reference, see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation).
+- [Precedence and resolution](xref:sds-interpolation-extrapolation#precedence-and-resolution)
+	
+    How SDS resolves conflicts between type, stream, and property settings.
 
 ## Extrapolation
 
 Extrapolation defines how a stream responds to requests with indexes that precede or follow all data in the stream. ExtrapolationMode determines whether extrapolation occurs and at which end of the data.
 
-ExtrapolationMode works with the InterpolationMode to determine how a stream responds. The following tables show how ExtrapolationMode affects returned values for each InterpolationMode value:
+For extrapolation details, see:
 
-**ExtrapolationMode with InterpolationMode = Default (or Continuous), StepwiseContinuousLeading, and StepwiseContinuousTrailing**
+- [ExtrapolationMode](xref:sds-interpolation-extrapolation#extrapolationmode)
 
-| ExtrapolationMode | Enumeration value | Index before data | Index after data |
-| --- | --- | --- | --- |
-| All | 0 | Returns the first data point | Returns the last data point |
-| None | 1 | No data point is returned | No data point is returned |
-| Forward | 2 | No data point is returned | Returns the last data point |
-| Backward | 3 | Returns the first data point | No data point is returned |
+    Enum values and behavior before the first or after the last stored point.
 
-**ExtrapolationMode with InterpolationMode = Discrete**
+- [Where to configure settings](xref:sds-interpolation-extrapolation#where-to-configure-settings)
+	    
+    Type and stream payload fields that control extrapolation.
 
-| ExtrapolationMode | Enumeration value | Index before data | Index after data |
-| --- | --- | --- | --- |
-| All | 0 | No data point is returned | No data point is returned |
-| None | 1 | No data point is returned | No data point is returned |
-| Forward | 2 | No data point is returned | No data point is returned |
-| Backward | 3 | No data point is returned | No data point is returned |
+- [Precedence and resolution](xref:sds-interpolation-extrapolation#precedence-and-resolution)
 
-**ExtrapolationMode with InterpolationMode = ContinuousNullableLeading and ContinuousNullableTrailing**
-
-| ExtrapolationMode | Enumeration value | Index before data | Index after data |
-| --- | --- | --- | --- |
-| All | 0 | Returns the default value | Returns the default value |
-| None | 1 | No data point is returned | No data point is returned |
-| Forward | 2 | No data point is returned | Returns the default value |
-| Backward | 3 | Returns the default value | No data point is returned |
+    How SDS chooses effective extrapolation when settings differ by level.
 
 For additional information about the effect of read characteristics, see the documentation on the read method you are using in <xref:sds-stream-data>.
 

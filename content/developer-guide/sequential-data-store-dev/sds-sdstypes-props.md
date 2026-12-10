@@ -153,9 +153,43 @@ The `Value` field is used for the properties of enumeration types. An enumeratio
 
 #### InterpolationMode
 
-`InterpolationMode` is assigned when the SdsTypeProperty of the data point should be interpolated in a specific way that differs from the interpolation mode of the SdsType. `InterpolationMode` is only applied to an SdsTypeProperty that is not part of the index. If the `InterpolationMode` is not set, the SdsTypeProperty is interpolated in the manner defined by the SdsType's `InterpolationMode`.
+Set `InterpolationMode` on an `SdsTypeProperty` when that property should be interpolated in a specific way that differs from the `SdsType` interpolation mode. `InterpolationMode` applies only to an `SdsTypeProperty` that is not part of the index. If the `InterpolationMode` is not set, the `SdsTypeProperty` is interpolated in the manner defined by the type's `InterpolationMode`.
 
-An SdsType with the `InterpolationMode` set to `Discrete` cannot also have the SdsTypeProperty with `InteroplationMode`. For more information on interpolation of data points, see [Interpolation](xref:sdsReadingData#interpolation).
+> [!NOTE]
+> This section focuses on `InterpolationMode` settings on `SdsType` and `SdsTypeProperty`. For general interpolation and extrapolation behavior, see [Interpolation and extrapolation](xref:sds-stream-properties#interpolation-and-extrapolation).
+
+Use these settings in metadata write requests that create or update an `SdsType` (or a stream with property overrides), not in data-read requests. The following request payload shows where to configure interpolation on the type and on individual properties. For `InterpolationMode` enum values, see [Interpolation and extrapolation](xref:sds-stream-properties#interpolation-and-extrapolation).
+
+```jsonc
+{
+  "Id": "MyType",
+  "SdsTypeCode": 1,
+  "InterpolationMode": 0, // Set the type-level default interpolation mode.
+  "Properties": [
+    {
+      "Id": "Time",
+      "SdsType": { "SdsTypeCode": 16 },
+      "IsKey": true // Index property. Do not set property-level InterpolationMode on index properties.
+    },
+    {
+      "Id": "Temperature",
+      "SdsType": { "SdsTypeCode": 14 },
+      "IsKey": false,
+      "InterpolationMode": 1 // Set a property-level override for this non-index property.
+    },
+    {
+      "Id": "Pressure",
+      "SdsType": { "SdsTypeCode": 14 },
+      "IsKey": false
+      // Leave InterpolationMode unset (or null) to inherit from the type-level setting.
+    }
+  ]
+}
+```
+
+A non-null `InterpolationMode` in `SdsStreamPropertyOverride` for this property replaces this property setting for that stream. If the override is omitted or null, this property setting is retained. For a detailed example, see [Overriding interpolation and extrapolation](xref:sds-stream-properties#overriding-interpolation-and-extrapolation).
+
+An `SdsType` with the `InterpolationMode` set to `3` (Discrete) cannot also have the `SdsTypeProperty` with `InterpolationMode`. For more information on interpolation of data points, see [Interpolation](xref:sdsReadingData#interpolation).
 
 #### Uom
 

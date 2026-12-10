@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1100" viewBox="0 0 1400 1100" role="img" aria-labelledby="title desc">
   <title id="title">SDS interpolation modes visual</title>
-  <desc id="desc">A numbered index line showing stored points and returned points for interpolation modes.</desc>
+  <desc id="desc">Numbered index lines show interpolation modes, including nullable-mode behavior when the next stored value is null.</desc>
   <defs>
     <style>
       .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
@@ -11,13 +11,14 @@
       .axis { stroke: #94a3b8; stroke-width: 2; }
       .stored { fill: #1d4ed8; }
       .returned { fill: #db2777; }
+      .returned-null { fill: none; stroke: #db2777; stroke-width: 3; }
       .query { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 4 3; }
       .no-value { stroke: #dc2626; stroke-width: 3; }
       .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="1400" height="860" fill="#ffffff"/>
+  <rect x="0" y="0" width="1400" height="1100" fill="#ffffff"/>
 
   <text x="40" y="52" class="title">Interpolation modes on a numbered stream index</text>
   <text x="40" y="82" class="small">Stored points in this example: index 2 = 20, index 8 = 80. Requested index = 5.</text>
@@ -34,6 +35,8 @@
       <line x1="14" y1="0" x2="0" y2="14" class="no-value"/>
     </g>
     <text x="560" y="15" class="small">No value returned</text>
+    <circle cx="760" cy="10" r="7" class="returned-null"/>
+    <text x="774" y="15" class="small">Returned null value</text>
   </g>
 
   <text x="40" y="168" class="section">Requested index is between stored points</text>
@@ -93,5 +96,36 @@
     <circle cx="700" cy="80" r="8" class="query"/>
     <line x1="692" y1="72" x2="708" y2="88" class="no-value"/>
     <line x1="708" y1="72" x2="692" y2="88" class="no-value"/>
+  </g>
+
+  <text x="40" y="770" class="section">Nullable data example: the next stored value is null</text>
+  <text x="40" y="797" class="small">Stored points: index 2 = 20, index 8 = null. Requested index = 5.</text>
+
+  <g transform="translate(40,810)">
+    <rect x="0" y="0" width="1320" height="130" class="panel"/>
+    <text x="20" y="34" class="label">ContinuousNullableLeading (4): falls back to the previous value (20)</text>
+    <line x1="160" y1="80" x2="1240" y2="80" class="axis"/>
+    <g class="tick">
+      <text x="156" y="104">0</text><text x="264" y="104">1</text><text x="372" y="104">2</text><text x="480" y="104">3</text><text x="588" y="104">4</text>
+      <text x="696" y="104">5</text><text x="804" y="104">6</text><text x="912" y="104">7</text><text x="1020" y="104">8</text><text x="1128" y="104">9</text><text x="1232" y="104">10</text>
+    </g>
+    <circle cx="376" cy="80" r="7" class="stored"/><text x="360" y="64" class="small">20</text>
+    <circle cx="1024" cy="80" r="7" class="stored"/><text x="1008" y="64" class="small">null</text>
+    <circle cx="700" cy="80" r="8" class="query"/>
+    <circle cx="700" cy="80" r="7" class="returned"/><text x="686" y="64" class="small">20</text>
+  </g>
+
+  <g transform="translate(40,950)">
+    <rect x="0" y="0" width="1320" height="130" class="panel"/>
+    <text x="20" y="34" class="label">ContinuousNullableTrailing (5): uses the next value, which is null</text>
+    <line x1="160" y1="80" x2="1240" y2="80" class="axis"/>
+    <g class="tick">
+      <text x="156" y="104">0</text><text x="264" y="104">1</text><text x="372" y="104">2</text><text x="480" y="104">3</text><text x="588" y="104">4</text>
+      <text x="696" y="104">5</text><text x="804" y="104">6</text><text x="912" y="104">7</text><text x="1020" y="104">8</text><text x="1128" y="104">9</text><text x="1232" y="104">10</text>
+    </g>
+    <circle cx="376" cy="80" r="7" class="stored"/><text x="360" y="64" class="small">20</text>
+    <circle cx="1024" cy="80" r="7" class="stored"/><text x="1008" y="64" class="small">null</text>
+    <circle cx="700" cy="80" r="8" class="query"/>
+    <circle cx="700" cy="80" r="7" class="returned-null"/><text x="686" y="64" class="small">null</text>
   </g>
 </svg>

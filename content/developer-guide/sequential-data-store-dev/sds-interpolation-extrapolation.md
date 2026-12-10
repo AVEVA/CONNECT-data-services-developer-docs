@@ -238,7 +238,7 @@ When documenting or troubleshooting effective behavior, interpret stream/type se
 ## Enum reference
 
 The following tables map each interpolation and extrapolation mode to its enum value in SDS payloads.
-The image below each table visually shows how each mode adds interpolated or extrapolated data (or returns no added value).
+The images below illustrate interpolation and extrapolation behavior. The nullable interpolation examples show how behavior changes when the next stored value is null.
 
 ### InterpolationMode
 
@@ -248,10 +248,32 @@ The image below each table visually shows how each mode adds interpolated or ext
 | `1` | StepwiseContinuousLeading | Reuses the previous point's value. |
 | `2` | StepwiseContinuousTrailing | Reuses the next point's value. |
 | `3` | Discrete | Returns stored events only when set on a stream; when set on a property, returns that property's default value. |
-| `4` | ContinuousNullableLeading | Calculates a value, but if either surrounding value is null, it uses the previous value instead. |
-| `5` | ContinuousNullableTrailing | Calculates a value, but if either surrounding value is null, it uses the next value instead. |
+| `4` | ContinuousNullableLeading | For nullable data types, calculates a value; if either surrounding value is null, uses the previous value instead. |
+| `5` | ContinuousNullableTrailing | For nullable data types, calculates a value; if either surrounding value is null, uses the next value instead. |
 
 ![Interpolation mode visual](./sds-interpolation-modes.svg)
+
+#### Continuous interpolation by property type
+
+The following table describes how **Continuous** (or **Default**) interpolation behaves for properties at an index between stored points at read-time.
+
+| Property Type | Result between stored points | Notes |
+| --- | --- | --- |
+| Numeric types | Interpolated<sup>1</sup> | Integer types are rounded as needed. |
+| Time-related types | Interpolated | `DateTime`, `DateTimeOffset`, `TimeSpan`. |
+| Nullable types | Interpolated<sup>2</sup> | Applies to nullable property types that support interpolation, including numeric, Boolean, character, and time-related types. |
+| Array and list types | Default value |  |
+| String type | Default value |  |
+| Boolean type | Value of nearest index |  |
+| Enumeration types | Enum value at `0` | This may correspond to a defined enum value. |
+| GUID | Default value |  |
+| Version | Default value |  |
+| IDictionary or IEnumerable | Default value | Dictionary, array, list, and similar collection types. |
+| Empty type code with a reference ID | Behavior of the referenced type | The ID must resolve to an existing type. |
+| Object-valued property | Not interpolated as an object value |  |
+
+<sup>1</sup>Extreme values (for example `Decimal.MaxValue`) can cause interpolation to fail with a BadRequest exception.
+<sup>2</sup>For `Continuous`, nullable types are interpolated like non-nullable types when both surrounding values are non-null. If either surrounding value is null, the interpolated result is null.
 
 ### ExtrapolationMode
 

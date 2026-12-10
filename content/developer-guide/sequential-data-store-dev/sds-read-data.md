@@ -91,7 +91,7 @@ Most read operations take at least one index as a parameter. Indexes may be spec
 
 ## Read characteristics
 
-When data is requested at an index for which no stored data point exists, the read characteristics determine whether the result is an error, no data point, an interpolated data point, or an extrapolated data point. The combination of the type of the index and the interpolation and extrapolation modes of the SdsType and the SdsStream determine the read characteristics.
+When data is requested at an index for which no stored data point exists, the read characteristics determine whether the result is an error, no data point, an interpolated data point, or an extrapolated data point. The combination of the type of the index and the interpolation and extrapolation modes of the SdsType and the SdsStream determine the read characteristics. For configuration surfaces and precedence, see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation).
 
 > [!NOTE]
 > Use the ISO 8601 representation of dates and times in SDS. For example, `2020-02-20T08:30:00-08:00` represents February 20, 2020 at 8:30 AM PST. SDS returns timestamps in different formats based on the set property. For the `DateTime` property, timestamps are returned in UTC. For the `DateTimeOffset` property, timestamps are returned in local time.
@@ -133,7 +133,7 @@ The table below describes how the **Continuous InterpolationMode** affects prope
 
 <sup>2</sup>For the `Continuous` interpolation mode, Nullable types are interpolated in the same manner as their non-nullable equivalents as long as the values surrounding the desired interpolation index are non-null. If either of the values are null, the interpolated value is null.
 
-If the `InterpolationMode` is not assigned, data points are interpolated in the default manner, unless the interpolation mode is overridden in the `SdsTypeProperty` or the `SdsStream`. For more information on overriding the interpolation mode on a specific type property, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty). For more information on overriding the interpolation mode for a specific stream, see [Sds Streams](xref:sdsStreams).
+If the `InterpolationMode` is not assigned, data points are interpolated in the default manner, unless the interpolation mode is overridden in the `SdsTypeProperty` or the `SdsStream`. For configuration examples, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty) and [Stream properties](xref:sds-stream-properties). For precedence and enum reference, see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation).
 
 ## Extrapolation
 

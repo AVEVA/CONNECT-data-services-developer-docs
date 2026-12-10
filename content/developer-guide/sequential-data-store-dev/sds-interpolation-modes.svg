@@ -82,7 +82,7 @@
 
   <g transform="translate(40,606)">
     <rect x="0" y="0" width="1320" height="130" class="panel"/>
-    <text x="20" y="34" class="label">Discrete (3): no value is returned between stored points</text>
+    <text x="20" y="34" class="label">Discrete (3), when set on a stream: no value is returned between stored points</text>
     <line x1="160" y1="80" x2="1240" y2="80" class="axis"/>
     <g class="tick">
       <text x="156" y="104">0</text><text x="264" y="104">1</text><text x="372" y="104">2</text><text x="480" y="104">3</text><text x="588" y="104">4</text>

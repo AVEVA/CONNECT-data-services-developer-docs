@@ -247,7 +247,7 @@ The image below each table visually shows how each mode adds interpolated or ext
 | `0` | Continuous (Default) | Calculates a value between the previous and next points. |
 | `1` | StepwiseContinuousLeading | Reuses the previous point's value. |
 | `2` | StepwiseContinuousTrailing | Reuses the next point's value. |
-| `3` | Discrete | Does not fill in a value between stored points. |
+| `3` | Discrete | Returns stored events only when set on a stream; when set on a property, returns that property's default value. |
 | `4` | ContinuousNullableLeading | Calculates a value, but if either surrounding value is null, it uses the previous value instead. |
 | `5` | ContinuousNullableTrailing | Calculates a value, but if either surrounding value is null, it uses the next value instead. |
 

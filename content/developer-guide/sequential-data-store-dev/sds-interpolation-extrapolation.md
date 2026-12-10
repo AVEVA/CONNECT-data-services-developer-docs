@@ -209,30 +209,15 @@ Constraint:
 
 ## Resolved streams
 
-A resolved stream is the combined stream-and-type representation returned by resolved stream routes in [Streams API](xref:sds-streams).
+A resolved stream combines stream and type information returned by resolved stream routes in [Streams API](xref:sds-streams).
 
-Use resolved stream responses to understand effective settings together with resolved type information:
-
-- stream-level values on `SdsResolvedStream`
-- resolved type values on `SdsResolvedType` (`SdsResolvedStream.Type`)
-- stream property overrides in `SdsResolvedStream.PropertyOverrides`
-
-Effective settings appear under `SdsResolvedType` because resolved responses present read behavior as part of the resolved type contract that clients read against, so interpolation and extrapolation behavior can be interpreted from the resolved schema in one place.
+Resolved stream responses expose effective interpolation and extrapolation settings in the `Type` object. The JSON response omits the stream-level settings and property overrides.
 
 Example resolved stream response:
 
 ```jsonc
 {
   "Id": "temperature-stream",
-  "TypeId": "MyType",
-  "InterpolationMode": 1, // Stream-level setting on the stream object.
-  "ExtrapolationMode": 3, // Stream-level setting on the stream object.
-  "PropertyOverrides": [
-    {
-      "SdsTypePropertyId": "Temperature",
-      "InterpolationMode": 1
-    }
-  ],
   "Resolved": true,
   "Type": {
     "Id": "MyType",

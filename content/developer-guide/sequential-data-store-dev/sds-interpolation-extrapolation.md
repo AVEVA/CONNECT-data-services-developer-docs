@@ -209,13 +209,21 @@ Constraint:
 
 - A type-level interpolation mode of `Discrete` (`3`) cannot be overridden at property level.
 
-## Resolved streams
+## View effective interpolation and extrapolation settings
 
-A resolved stream combines stream and type information returned by resolved stream routes in [Streams API](xref:sds-streams).
+To view the effective interpolation and extrapolation settings for a stream, use [Get Resolved Stream](xref:sds-streams#get-resolved-stream).
+
+This endpoint returns a resolved stream, which combines the stream's definition with its type information and shows the settings after type and stream overrides are applied.
+
+```text
+GET /api/v1/Tenants/{tenantId}/Namespaces/{namespaceId}/Streams/{streamId}/Resolved
+```
+
+Provide the tenant, namespace, and stream IDs in the request URI. This endpoint does not require a request body.
 
 Resolved stream responses expose effective interpolation and extrapolation settings in the `Type` object. The JSON response omits the stream-level settings and property overrides.
 
-The resolved stream response below is truncated for brevity and shows the applied interpolation and extrapolation settings for the stream and property override above. The stream ID is provided in the request URI, not a request payload:
+The resolved stream response below is truncated for brevity and shows the applied interpolation and extrapolation settings for the stream and property override above:
 
 ```jsonc
 {

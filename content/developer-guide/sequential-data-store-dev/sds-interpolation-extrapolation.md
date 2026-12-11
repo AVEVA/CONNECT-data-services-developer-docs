@@ -11,23 +11,34 @@ Interpolation and extrapolation settings control how SDS responds when a request
 
 For read-time behavior tables and examples, see [Read data](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation).
 
+> [!NOTE]
+> The JSON payload examples in this topic are abbreviated for brevity and focus on interpolation and extrapolation settings. For complete request body details, see the [Types API](xref:sds-types) and [Streams API](xref:sds-streams).
+
 ## Where to configure settings
 
 Configure interpolation and extrapolation settings when creating or updating types and streams in JSON payloads:
 
 ### [Type payload](#tab/type-payload)
 
+This request body defines a weather station type with a timestamp key and one measured property. The stream examples use the ID returned when the type is created.
+
+All streams created from this type inherit its modes unless stream-level values are specified.
+
 ```jsonc
 {
-  "Id": "MyType",
-  "SdsTypeCode": 1,
-  "InterpolationMode": 0, // Sets type-level interpolation.
-  "ExtrapolationMode": 0, // Sets type-level extrapolation.
+  "SdsTypeCode": 1, // Object.
+  "InterpolationMode": 1, // StepwiseContinuousLeading.
+  "ExtrapolationMode": 1, // None.
   "Properties": [
     {
-      "Id": "Time",
-      "SdsType": { "SdsTypeCode": 16 },
+      "Id": "Timestamp",
+      "SdsType": { "SdsTypeCode": 16 }, // DateTime.
       "IsKey": true
+    },
+    {
+      "Id": "AirTemperature",
+      "SdsType": { "SdsTypeCode": 14 }, // Double.
+      "IsKey": false
     }
   ]
 }
@@ -35,18 +46,15 @@ Configure interpolation and extrapolation settings when creating or updating typ
 
 ### [Stream payload](#tab/stream-payload)
 
+Non-null stream-level modes supersede the corresponding type-level modes. Null or omitted values inherit the type-level modes.
+
 ```jsonc
 {
-  "Id": "temperature-stream",
-  "TypeId": "MyType",
-  "InterpolationMode": 1, // Sets stream-level interpolation override.
-  "ExtrapolationMode": 3, // Sets stream-level extrapolation override.
-  "PropertyOverrides": [
-    {
-      "SdsTypePropertyId": "Temperature",
-      "InterpolationMode": 1 // Sets per-property interpolation override.
-    }
-  ]
+  "Name": "Weather Station test stream",
+  "TypeId": "438a8b5e-b301-469f-917e-1ed61942553e", // ID returned when the type was created.
+  "InterpolationMode": 2, // Overrides StepwiseContinuousLeading with StepwiseContinuousTrailing.
+  "ExtrapolationMode": 0, // Overrides None with All.
+  "PropertyOverrides": []
 }
 ```
 
@@ -63,30 +71,30 @@ Set defaults on the type using these property paths:
 
 These are baseline settings for streams that use the type.
 
-In this type payload, edit the top-level `InterpolationMode` and `ExtrapolationMode` fields to set defaults for all streams that use this type. Streams inherit these type-level values when stream-level `InterpolationMode` or `ExtrapolationMode` is null or omitted.
+The JSON payload below shows the type-level `InterpolationMode` and `ExtrapolationMode` defaults. Streams inherit these values when the corresponding stream-level settings are null or omitted.
 
 ```jsonc
 {
-  "Id": "MyType",
-  "SdsTypeCode": 1,
-  "InterpolationMode": 0, // Type-level interpolation default.
-  "ExtrapolationMode": 0, // Type-level extrapolation default.
+  "SdsTypeCode": 1, // Object.
+  "InterpolationMode": 1, // StepwiseContinuousLeading.
+  "ExtrapolationMode": 1, // None.
   "Properties": [
     {
-      "Id": "Time",
-      "SdsType": { "SdsTypeCode": 16 },
+      "Id": "Timestamp",
+      "SdsType": { "SdsTypeCode": 16 }, // DateTime.
       "IsKey": true
     },
     {
-      "Id": "Temperature",
-      "SdsType": { "SdsTypeCode": 14 },
+      "Id": "AirTemperature",
+      "SdsType": { "SdsTypeCode": 14 }, // Double.
       "IsKey": false
     }
   ]
 }
 ```
 
-For enum values and mode behavior, see [InterpolationMode](#interpolationmode) and [ExtrapolationMode](#extrapolationmode). For detailed read-time behavior by mode, see [Interpolation](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation).
+- For enum values and mode behavior, see [InterpolationMode](#interpolationmode) and [ExtrapolationMode](#extrapolationmode) in this topic.
+- For detailed read-time behavior, see [Interpolation](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation) in [Read data](xref:sdsReadingData).
 
 ### Type-property interpolation setting
 
@@ -94,30 +102,24 @@ Set interpolation on a non-index type property using this property path: `Proper
 
 Use this when one non-index property should interpolate differently from the type-level interpolation setting.
 
-This type payload example shows a non-index property using `Properties[].InterpolationMode` to apply a property-level interpolation setting that differs from the type-level default.
+This alternative weather station type payload uses `Properties[].InterpolationMode` to apply a property-level interpolation setting that differs from the type-level default. It illustrates a different type definition from the one created above.
 
 ```jsonc
 {
-  "Id": "MyType", // Type identifier.
-  "SdsTypeCode": 1,
-  "InterpolationMode": 0, // Type-level default still applies unless a property overrides it.
+  "SdsTypeCode": 1, // Object.
+  "InterpolationMode": 1, // StepwiseContinuousLeading.
+  "ExtrapolationMode": 1, // None.
   "Properties": [
     {
-      "Id": "Time",
-      "SdsType": { "SdsTypeCode": 16 },
+      "Id": "Timestamp",
+      "SdsType": { "SdsTypeCode": 16 }, // DateTime.
       "IsKey": true // Index property. Do not set property-level InterpolationMode.
     },
     {
-      "Id": "Temperature",
-      "SdsType": { "SdsTypeCode": 14 },
+      "Id": "AirTemperature",
+      "SdsType": { "SdsTypeCode": 14 }, // Double.
       "IsKey": false,
-      "InterpolationMode": 1 // Sets a property-level interpolation override.
-    },
-    {
-      "Id": "Pressure",
-      "SdsType": { "SdsTypeCode": 14 },
-      "IsKey": false
-      // Leaves InterpolationMode unset (or null) to inherit from the type-level setting.
+      "InterpolationMode": 2 // Overrides StepwiseContinuousLeading with StepwiseContinuousTrailing.
     }
   ]
 }
@@ -134,23 +136,20 @@ Set stream overrides using these property paths:
 
 Use these when one stream should behave differently from the type defaults.
 
-In this stream payload, edit top-level stream fields to override the type defaults for this specific stream.
+The JSON payload below sets stream-level `InterpolationMode` and `ExtrapolationMode` values that supersede the corresponding type-level values from the previous example.
 
 ```jsonc
 {
-  "Id": "temperature-stream", // Stream identifier.
-  "TypeId": "MyType", // References the stream's type.
-  "InterpolationMode": 1, // Sets a stream-level interpolation override.
-  "ExtrapolationMode": 3, // Sets a stream-level extrapolation override.
-  "Indexes": [
-    {
-      "SdsTypePropertyId": "Time"
-    }
-  ]
+  "Name": "Weather Station test stream",
+  "TypeId": "438a8b5e-b301-469f-917e-1ed61942553e", // ID returned when the type was created.
+  "InterpolationMode": 2, // Overrides StepwiseContinuousLeading with StepwiseContinuousTrailing.
+  "ExtrapolationMode": 0, // Overrides None with All.
+  "PropertyOverrides": []
 }
 ```
 
-For enum values and mode behavior, see [InterpolationMode](#interpolationmode) and [ExtrapolationMode](#extrapolationmode). For detailed read-time behavior by mode, see [Interpolation](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation).
+- For enum values and mode behavior, see [InterpolationMode](#interpolationmode) and [ExtrapolationMode](#extrapolationmode) in this topic.
+- For detailed read-time behavior, see [Interpolation](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation) in [Read data](xref:sdsReadingData).
 
 ### Stream property interpolation overrides
 
@@ -160,18 +159,21 @@ Unlike stream-level settings, which apply one interpolation/extrapolation mode t
 > - Set per-property stream overrides using the `SdsStream.PropertyOverrides[].InterpolationMode` property path. `SdsStreamPropertyOverride` does not support `ExtrapolationMode`; configure extrapolation at type level or stream level. For stream-level extrapolation configuration, see [Stream-level settings](#stream-level-settings).
 > - `SdsStreamPropertyOverride` also supports UOM overrides, but UOM behavior is documented separately. For more information, see [Units of measure and quantities](xref:sds-uom).
 
-This stream payload example shows `PropertyOverrides[].InterpolationMode` applying an interpolation override to a specific property while leaving the stream-level defaults unchanged.
+This variation of the stream payload uses `PropertyOverrides[].InterpolationMode` to override interpolation for `AirTemperature` while leaving the stream-level settings unchanged.
 
 ```jsonc
 {
-  "Id": "temperature-stream", // Stream identifier.
-  "TypeId": "MyType", // References the stream's type.
-  "InterpolationMode": 0,
-  "ExtrapolationMode": 0,
+  "Id": "482f3496-2578-4bb1-9901-5c96854b4d98",
+  "Name": "Weather Station test stream",
+  "Description": "Weather observations from the Weather Station type.",
+  "TypeId": "438a8b5e-b301-469f-917e-1ed61942553e", // ID returned when the type was created.
+  "Indexes": null,
+  "InterpolationMode": 2, // StepwiseContinuousTrailing.
+  "ExtrapolationMode": 0, // All.
   "PropertyOverrides": [
     {
-      "SdsTypePropertyId": "Temperature",
-      "InterpolationMode": 1 // Sets a per-property interpolation override for this stream.
+      "SdsTypePropertyId": "AirTemperature",
+      "InterpolationMode": 0 // Uses Continuous interpolation for this property.
     }
   ]
 }
@@ -193,14 +195,14 @@ Type and stream interpolation conflict outcome examples:
 
 | Scenario | Type `InterpolationMode` | Stream `InterpolationMode` | Effective stream interpolation |
 | --- | --- | --- | --- |
-| Stream overrides type | `0` (Continuous) | `1` (StepwiseContinuousLeading) | `1` (StepwiseContinuousLeading) |
-| Stream inherits type | `0` (Continuous) | _null_ | `0` (Continuous) |
+| Stream overrides type | `1` (StepwiseContinuousLeading) | `2` (StepwiseContinuousTrailing) | `2` (StepwiseContinuousTrailing) |
+| Stream inherits type | `1` (StepwiseContinuousLeading) | _null_ | `1` (StepwiseContinuousLeading) |
 
 Property override outcome examples:
 
-| Scenario | Type `Properties[].InterpolationMode` (Temperature) | Stream `PropertyOverrides[].InterpolationMode` (Temperature) | Effective Temperature interpolation |
+| Scenario | Type `Properties[].InterpolationMode` (AirTemperature) | Stream `PropertyOverrides[].InterpolationMode` (AirTemperature) | Effective AirTemperature interpolation |
 | --- | --- | --- | --- |
-| Property override wins | `0` (Continuous) | `2` (StepwiseContinuousTrailing) | `2` (StepwiseContinuousTrailing) |
+| Property override wins | `2` (StepwiseContinuousTrailing) | `0` (Continuous) | `0` (Continuous) |
 | Property inherits type-property | `2` (StepwiseContinuousTrailing) | _null_ | `2` (StepwiseContinuousTrailing) |
 
 Constraint:
@@ -213,23 +215,30 @@ A resolved stream combines stream and type information returned by resolved stre
 
 Resolved stream responses expose effective interpolation and extrapolation settings in the `Type` object. The JSON response omits the stream-level settings and property overrides.
 
-Example resolved stream response:
+The resolved stream response below is truncated for brevity and shows the applied interpolation and extrapolation settings for the stream and property override above. The stream ID is provided in the request URI, not a request payload:
 
 ```jsonc
 {
-  "Id": "temperature-stream",
+  "Id": "482f3496-2578-4bb1-9901-5c96854b4d98",
+  "Name": "Weather Station test stream",
+  "Description": "Weather observations from the Weather Station type.",
+  "CreatedDate": "2026-12-11T23:18:15.6791661Z",
+  "ModifiedDate": "2026-12-11T23:31:48.9075609Z",
   "Resolved": true,
   "Type": {
-    "Id": "MyType",
-    "InterpolationMode": 1, // Effective interpolation in SdsResolvedType.
-    "ExtrapolationMode": 3, // Effective extrapolation in SdsResolvedType.
     "Properties": [
+      // ...
       {
-        "Id": "Temperature",
-        "InterpolationMode": 1 // Effective property-level interpolation.
+        "Id": "AirTemperature",
+        "InterpolationMode": "Continuous" // Effective property-level interpolation.
+        // ...
       }
-    ]
+    ],
+    "ExtrapolationMode": "All", // Effective stream extrapolation.
+    "InterpolationMode": "StepwiseContinuousTrailing" // Effective stream interpolation.
+    // ...
   }
+  // ...
 }
 ```
 

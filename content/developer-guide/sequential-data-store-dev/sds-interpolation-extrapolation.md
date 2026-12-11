@@ -251,7 +251,7 @@ The images below illustrate interpolation and extrapolation behavior. The nullab
 | `4` | ContinuousNullableLeading | For nullable data types, calculates a value; if either surrounding value is null, uses the previous value instead. |
 | `5` | ContinuousNullableTrailing | For nullable data types, calculates a value; if either surrounding value is null, uses the next value instead. |
 
-![Interpolation mode visual](./sds-interpolation-modes.svg)
+![Interpolation mode visual](../../_images/sds-interpolation-modes.svg)
 
 #### Continuous interpolation by property type
 
@@ -284,4 +284,4 @@ The following table describes how **Continuous** (or **Default**) interpolation 
 | `2` | Forward | Allows values only after the last stored point. |
 | `3` | Backward | Allows values only before the first stored point. |
 
-![Extrapolation mode visual](./sds-extrapolation-modes.svg)
+![Extrapolation mode visual](../../_images/sds-extrapolation-modes.svg)

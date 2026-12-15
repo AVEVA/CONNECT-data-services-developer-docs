@@ -211,15 +211,7 @@ Constraint:
 
 ## View effective interpolation and extrapolation settings
 
-To view the effective interpolation and extrapolation settings for a stream, use [Get Resolved Stream](xref:sds-streams#get-resolved-stream).
-
-This endpoint returns a resolved stream, which combines the stream's definition with its type information and shows the settings after type and stream overrides are applied.
-
-```text
-GET /api/v1/Tenants/{tenantId}/Namespaces/{namespaceId}/Streams/{streamId}/Resolved
-```
-
-Provide the tenant, namespace, and stream IDs in the request URI. This endpoint does not require a request body.
+To view effective interpolation and extrapolation settings, use the [resolved stream endpoint](xref:sds-resolved-streams).
 
 Resolved stream responses expose effective interpolation and extrapolation settings in the `Type` object. The JSON response omits the stream-level settings and property overrides.
 

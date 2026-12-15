@@ -16,6 +16,10 @@
   items: 
     - name: "Stream properties"
       href: sds-stream-properties.md
+    - name: "Resolved streams"
+      href: sds-resolved-streams.md
+    - name: "Interpolation and extrapolation"
+      href: sds-interpolation-extrapolation.md
 - name: "Indexes"
   href: sds-index.md
 - name: "Write data"

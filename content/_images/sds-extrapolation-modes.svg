@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">SDS extrapolation modes visual</title>
+  <desc id="desc">A numbered index line and summary rows showing returned values outside the stored range for extrapolation modes.</desc>
+  <defs>
+    <style>
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .section { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .label { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .small { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .tick { font: 500 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .axis { stroke: #94a3b8; stroke-width: 2; }
+      .stored { fill: #1d4ed8; }
+      .returned { fill: #db2777; }
+      .query { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 4 3; }
+      .no-value { stroke: #dc2626; stroke-width: 3; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="620" fill="#ffffff"/>
+
+  <text x="40" y="52" class="title">Extrapolation modes on a numbered stream index</text>
+  <text x="40" y="82" class="small">Stored points in this example: index 2 = 20, index 8 = 80. Outside-range requests are index 0 and index 10.</text>
+
+  <g transform="translate(40,108)">
+    <circle cx="10" cy="10" r="7" class="stored"/>
+    <text x="24" y="15" class="small">Stored point</text>
+    <circle cx="180" cy="10" r="8" class="query"/>
+    <text x="196" y="15" class="small">Requested outside-range index</text>
+    <circle cx="450" cy="10" r="7" class="returned"/>
+    <text x="464" y="15" class="small">Returned point</text>
+    <g transform="translate(630,2)">
+      <line x1="0" y1="0" x2="14" y2="14" class="no-value"/>
+      <line x1="14" y1="0" x2="0" y2="14" class="no-value"/>
+    </g>
+    <text x="650" y="15" class="small">No value returned</text>
+  </g>
+
+  <text x="40" y="168" class="section">Stored range and outside-range requests</text>
+  <g transform="translate(40,186)">
+    <rect x="0" y="0" width="1320" height="110" class="panel"/>
+    <line x1="160" y1="70" x2="1240" y2="70" class="axis"/>
+    <g class="tick">
+      <text x="156" y="94">0</text><text x="264" y="94">1</text><text x="372" y="94">2</text><text x="480" y="94">3</text><text x="588" y="94">4</text>
+      <text x="696" y="94">5</text><text x="804" y="94">6</text><text x="912" y="94">7</text><text x="1020" y="94">8</text><text x="1128" y="94">9</text><text x="1232" y="94">10</text>
+    </g>
+    <circle cx="376" cy="70" r="7" class="stored"/><text x="360" y="54" class="small">20</text>
+    <circle cx="1024" cy="70" r="7" class="stored"/><text x="1008" y="54" class="small">80</text>
+    <circle cx="160" cy="70" r="8" class="query"/>
+    <circle cx="1240" cy="70" r="8" class="query"/>
+  </g>
+
+  <text x="40" y="332" class="section">Returned values by extrapolation mode</text>
+  <g transform="translate(40,350)">
+    <rect x="0" y="0" width="1320" height="250" class="panel"/>
+    <g class="label">
+      <text x="40" y="42">Mode</text>
+      <text x="860" y="42">Requested index 0</text>
+      <text x="1060" y="42">Requested index 10</text>
+    </g>
+    <line x1="30" y1="54" x2="1290" y2="54" stroke="#cbd5e1" stroke-width="1"/>
+
+    <g class="small">
+      <text x="40" y="88">All (0): returns values before first and after last stored points.</text>
+      <text x="40" y="136">None (1): returns no values outside the stored range.</text>
+      <text x="40" y="184">Forward (2): returns values only after the last stored point.</text>
+      <text x="40" y="232">Backward (3): returns values only before the first stored point.</text>
+    </g>
+
+    <!-- all -->
+    <circle cx="910" cy="80" r="7" class="returned"/><text x="926" y="85" class="small">20</text>
+    <circle cx="1120" cy="80" r="7" class="returned"/><text x="1136" y="85" class="small">80</text>
+    <!-- none -->
+    <line x1="902" y1="124" x2="918" y2="140" class="no-value"/><line x1="918" y1="124" x2="902" y2="140" class="no-value"/>
+    <line x1="1112" y1="124" x2="1128" y2="140" class="no-value"/><line x1="1128" y1="124" x2="1112" y2="140" class="no-value"/>
+    <!-- forward -->
+    <line x1="902" y1="172" x2="918" y2="188" class="no-value"/><line x1="918" y1="172" x2="902" y2="188" class="no-value"/>
+    <circle cx="1120" cy="176" r="7" class="returned"/><text x="1136" y="181" class="small">80</text>
+    <!-- backward -->
+    <circle cx="910" cy="224" r="7" class="returned"/><text x="926" y="229" class="small">20</text>
+    <line x1="1112" y1="216" x2="1128" y2="232" class="no-value"/><line x1="1128" y1="216" x2="1112" y2="232" class="no-value"/>
+  </g>
+</svg>

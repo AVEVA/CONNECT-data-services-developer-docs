@@ -153,9 +153,16 @@ The `Value` field is used for the properties of enumeration types. An enumeratio
 
 #### InterpolationMode
 
-`InterpolationMode` is assigned when the SdsTypeProperty of the data point should be interpolated in a specific way that differs from the interpolation mode of the SdsType. `InterpolationMode` is only applied to an SdsTypeProperty that is not part of the index. If the `InterpolationMode` is not set, the SdsTypeProperty is interpolated in the manner defined by the SdsType's `InterpolationMode`.
+Set `InterpolationMode` on an `SdsTypeProperty` when that property should be interpolated in a specific way that differs from the `SdsType` interpolation mode. `InterpolationMode` applies only to an `SdsTypeProperty` that is not part of the index. If the `InterpolationMode` is not set, the `SdsTypeProperty` is interpolated in the manner defined by the type's `InterpolationMode`.
 
-An SdsType with the `InterpolationMode` set to `Discrete` cannot also have the SdsTypeProperty with `InteroplationMode`. For more information on interpolation of data points, see [Interpolation](xref:sdsReadingData#interpolation).
+> [!NOTE]
+> This section focuses on `InterpolationMode` settings on `SdsType` and `SdsTypeProperty`. For complete interpolation and extrapolation guidance, see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation).
+
+Use these settings in metadata write requests that create or update an `SdsType` (or a stream with property overrides), not in data-read requests. For type-level and property-level payload examples, see [Type-level settings](xref:sds-interpolation-extrapolation#type-level-settings) and [Type-property interpolation setting](xref:sds-interpolation-extrapolation#type-property-interpolation-setting). For `InterpolationMode` enum values, see [Enum reference](xref:sds-interpolation-extrapolation#enum-reference).
+
+A non-null `InterpolationMode` in `SdsStreamPropertyOverride` for this property replaces this property setting for that stream. If the override is omitted or null, this property setting is retained. For precedence details, see [Precedence and resolution](xref:sds-interpolation-extrapolation#precedence-and-resolution).
+
+An `SdsType` with the `InterpolationMode` set to `3` (Discrete) cannot also have the `SdsTypeProperty` with `InterpolationMode`. For more information on interpolation of data points, see [Interpolation](xref:sdsReadingData#interpolation).
 
 #### Uom
 

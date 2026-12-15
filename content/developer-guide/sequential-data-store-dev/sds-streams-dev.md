@@ -10,6 +10,8 @@ Sequential Data Store (SDS) stores collections of data points and provides conve
 
 A stream must include a `TypeId` that references the identifier of an existing type. Stream management using the .NET SDS client libraries is performed through `ISdsMetadataService`. Create the `ISdsMetadataService` using one of the `SdsService.GetMetadataService()` factory methods.
 
+For the combined stream and type representation returned by resolved stream routes, see [Resolved streams](xref:sds-resolved-streams).
+
 ## Streams API
 
 [Streams API](xref:sds-streams)

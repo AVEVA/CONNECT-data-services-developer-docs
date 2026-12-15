@@ -41,11 +41,15 @@ You can only use the SdsTypeCodes of type properties that can be ordered (`DateT
 
 ## Interpolation and extrapolation
 
-You can use the `InterpolationMode`, `ExtrapolationMode`, and SdsStreamPropertyOverride to determine how a specific stream reads data. If you do not define these read characteristics at the stream level, the stream inherits them from the type.
+Use stream-level `InterpolationMode` and `ExtrapolationMode` when a stream should behave differently from type defaults.
+
+For interpolation and extrapolation concepts, precedence, enum values, and resolved-stream interpretation, see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation).
+
+For stream payload examples, see [Stream-level settings](xref:sds-interpolation-extrapolation#stream-level-settings). For read-time behavior tables, see [Interpolation](xref:sdsReadingData#interpolation) and [Extrapolation](xref:sdsReadingData#extrapolation).
 
 ## SdsStreamPropertyOverride
 
-Use the `SdsStreamPropertyOverride` object to override interpolation behavior and unit of measure (UOM) for individual SdsType properties for a specific SdsStream.
+Each `SdsStreamPropertyOverride` applies stream-specific overrides to one type property, identified by `SdsTypePropertyId`, without changing the type definition. Its supported override fields are `InterpolationMode` and `Uom`.
 
 The `SdsStreamPropertyOverride` object has the following structure:
 
@@ -55,8 +59,16 @@ The `SdsStreamPropertyOverride` object has the following structure:
 | InterpolationMode | SdsInterpolationMode | Optional | Interpolation setting. Default is null. |
 | Uom | String | Optional | Unit of measure. |
 
-You can override the unit of measure (UOM) for any SdsTypeProperty defined by the stream type, including primary and secondary indexes. For more information on SdsTypeProperty `Uom`, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty).
+### Overriding interpolation and extrapolation
 
-Read characteristics of the stream are determined by the type and the `PropertyOverride` of the stream. You can define or override the interpolation mode for non-index properties at the stream level. For more information about type read characteristics, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty).
+For precedence and constraints (null inheritance, non-null overrides, and `Discrete` behavior), see [Interpolation and extrapolation configuration](xref:sds-interpolation-extrapolation#precedence-and-resolution).
 
-If you set `InterpolationMode` of the type to `Discrete`, it cannot be overridden at any level. When `InterpolationMode` is set to `Discrete` and a data point is not defined for the index, a null value is returned for the entire data point.
+For stream-level override payload examples (property interpolation override, UOM override, and stream extrapolation), see [Stream property overrides](xref:sds-interpolation-extrapolation#stream-property-overrides).
+
+### Overriding UOM
+
+A non-empty `Uom` replaces the type property's UOM for this stream. If the override is omitted, null, or empty, the type property's existing UOM is retained. You can override the UOM for any property defined by the stream type, including primary and secondary indexes. For more information about type-property UOM, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty).
+
+For UOM override payload examples, see [Stream property overrides](xref:sds-interpolation-extrapolation#stream-property-overrides).
+
+For more information about type-property interpolation, see [SdsTypeProperty](xref:sds-sdstypes-props#sdstypeproperty).
